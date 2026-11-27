@@ -45,9 +45,11 @@ Aplikasi memakai data penerbangan dan promo *mock* yang dilengkapi **Panel Simul
 
 ## Deployment Web (`apps/web`)
 
+- **Live Web App (GitHub Pages):** https://fesalfarendika.github.io/StudyCasePRD_Skill-citilink/
+
 Repositori ini dikonfigurasi agar siap di-deploy ke **GitHub Pages** maupun **Vercel**:
 - **GitHub Pages (Otomatis):** Menggunakan workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) yang menjalankan `npm ci`, `npm test`, `npm run build`, dan menerbitkan folder `dist/` setiap kali terjadi `push` ke branch `main`.
-  - Aktifkan di GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+  - Pastikan di GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 - **Vercel:** Menggunakan [`vercel.json`](./vercel.json) dengan *preset* Vite dan direktori output `dist`.
 
 ---
