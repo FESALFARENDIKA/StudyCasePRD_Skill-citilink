@@ -1,9 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { SearchQuery } from '../types/flight';
+import type { FlightItem, SearchQuery } from '../types/flight';
 import { hasValidationErrors, validateSearchQuery } from '../utils/validation';
 import { applyPromoPrice, evaluatePromo } from '../utils/promoEligibility';
 import { PROMOS } from '../services/mockData';
 import { FlightSearchError, searchFlightsMock } from '../services/flightSearchService';
+import {
+  calculateBookingTotals,
+  generateBookingCode,
+  generateTicketNumber,
+  hasPassengerErrors,
+  shiftQueryDepartureDate,
+  validatePassengerIdentity,
+} from '../utils/booking';
+import { generateQrMatrix } from '../utils/ticketDownload';
 
 const BASE_TODAY = '2026-11-27';
 
@@ -173,5 +182,95 @@ describe('Flight Search State & Recovery Service (AC-007 s.d. AC-013, AC-027)', 
       expect(err).toBeInstanceOf(FlightSearchError);
       expect((err as FlightSearchError).cause).toBe('offline');
     }
+  });
+});
+
+describe('Fitur Pelengkap & Pembayaran Prototipe v1.1 (AC-032 & AC-036)', () => {
+  const sampleOutbound: FlightItem = {
+    id: 'OUT-1',
+    flightNumber: 'QG 711',
+    origin: 'SUB',
+    destination: 'CGK',
+    departureTime: '06:15',
+    arrivalTime: '07:45',
+    durationMinutes: 90,
+    price: 785000,
+    seatsLeft: 7,
+    baggageKg: 20,
+    aircraft: 'Airbus A320',
+  };
+
+  const sampleInbound: FlightItem = {
+    id: 'IN-1',
+    flightNumber: 'QG 712',
+    origin: 'CGK',
+    destination: 'SUB',
+    departureTime: '19:20',
+    arrivalTime: '20:45',
+    durationMinutes: 85,
+    price: 810000,
+    seatsLeft: 5,
+    baggageKg: 20,
+    aircraft: 'Airbus A320neo',
+  };
+
+  it('AC-032: shiftQueryDepartureDate menggeser tanggal pergi & pulang dengan mempertahankan selisih hari PP', () => {
+    const shifted = shiftQueryDepartureDate(
+      makeQuery({ departureDate: '2026-12-05', returnDate: '2026-12-10' }),
+      '2026-12-07',
+      BASE_TODAY
+    );
+    expect(shifted.departureDate).toBe('2026-12-07');
+    expect(shifted.returnDate).toBe('2026-12-12');
+  });
+
+  it('AC-036: memvalidasi identitas penumpang untuk pembayaran prototipe', () => {
+    const invalid = validatePassengerIdentity({
+      fullName: 'Al',
+      email: 'salah-email',
+      phone: '0812',
+      idNumber: '123',
+    });
+    expect(hasPassengerErrors(invalid)).toBe(true);
+    expect(invalid.fullName).toBeDefined();
+    expect(invalid.email).toBeDefined();
+    expect(invalid.phone).toBeDefined();
+    expect(invalid.idNumber).toBeDefined();
+
+    const valid = validatePassengerIdentity({
+      fullName: 'Teddy Febriansyah',
+      email: 'teddy@student.ac.id',
+      phone: '081234567890',
+      idNumber: '3578012005060001',
+    });
+    expect(hasPassengerErrors(valid)).toBe(false);
+  });
+
+  it('AC-036: menghitung subtotal, diskon promo, dan total pembayaran untuk Dewasa + Anak (bayi bebas biaya)', () => {
+    const promoEval = evaluatePromo(makeQuery({ promoCode: 'PULANGKAMPUNG' }), PROMOS);
+    const totals = calculateBookingTotals(
+      sampleOutbound,
+      sampleInbound,
+      { adult: 1, child: 1, infant: 1 },
+      promoEval
+    );
+    expect(totals.payingSeats).toBe(2);
+    expect(totals.subtotalPrice).toBe((785000 + 810000) * 2);
+    expect(totals.totalDiscount).toBe(120000 * 2 * 2);
+    expect(totals.totalPrice).toBe(totals.subtotalPrice - totals.totalDiscount);
+  });
+
+  it('AC-036: menghasilkan kode booking PNR 6 karakter, nomor e-tiket 990-..., dan matriks QR deterministik', () => {
+    const pnr = generateBookingCode();
+    const tkt = generateTicketNumber();
+    expect(pnr).toMatch(/^QG[A-Z2-9]{4}$/);
+    expect(tkt).toMatch(/^990-\d{10}$/);
+
+    const qrA = generateQrMatrix(pnr, 21);
+    const qrB = generateQrMatrix(pnr, 21);
+    expect(qrA).toHaveLength(21);
+    expect(qrA[0]).toHaveLength(21);
+    expect(qrA).toEqual(qrB);
+    expect(qrA[0][0]).toBe(true); // Finder pattern top-left
   });
 });

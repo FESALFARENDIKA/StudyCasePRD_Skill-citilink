@@ -1,6 +1,8 @@
 export type TripType = 'one-way' | 'round-trip';
 
-export type ActiveTab = 'search' | 'promo' | 'help';
+export type ViewMode = 'mobile' | 'desktop';
+
+export type ActiveTab = 'search' | 'tickets' | 'promo' | 'help';
 
 export type SearchStatus =
   | 'Idle'
@@ -23,6 +25,8 @@ export type SimulationScenario =
   | 'server_error';
 
 export type SortOption = 'cheapest' | 'earliest' | 'shortest';
+
+export type PaymentMethod = 'qris' | 'va_bca' | 'va_mandiri' | 'gopay' | 'ovo';
 
 export interface Airport {
   code: string;
@@ -104,4 +108,29 @@ export interface LastFailureContext {
   message: string;
   querySummary: string;
   timestamp: string;
+}
+
+export interface PassengerIdentity {
+  fullName: string;
+  email: string;
+  phone: string;
+  idNumber: string;
+}
+
+export type PassengerValidationErrors = Partial<Record<keyof PassengerIdentity, string>>;
+
+export interface BookedTicket {
+  bookingCode: string;
+  ticketNumber: string;
+  createdAt: string;
+  status: 'PAID';
+  paymentMethod: PaymentMethod;
+  passenger: PassengerIdentity;
+  query: SearchQuery;
+  outboundFlight: FlightItem;
+  inboundFlight: FlightItem | null;
+  promoEvaluation: PromoEvaluation;
+  subtotalPrice: number;
+  totalDiscount: number;
+  totalPrice: number;
 }
