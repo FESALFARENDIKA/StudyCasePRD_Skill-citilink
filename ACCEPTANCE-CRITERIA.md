@@ -1,9 +1,9 @@
 # ACCEPTANCE CRITERIA
 
 **Project:** Peningkatan Pencarian Penerbangan Pulang-Pergi (PP) — Citilink Mobile  
-**Version:** 1.0  
-**Status:** Draft  
-**References:** `PRD.md` v1.0, `UX-SPEC.md` v1.0, `DESIGN-SYSTEM.md` v1.0, `INTERACTION-SPEC.md` v1.0
+**Version:** 1.1  
+**Status:** Updated (v1.1)  
+**References:** `README.md` (PRD) v1.1, `UX-SPEC.md` v1.1, `DESIGN-SYSTEM.md` v1.1, `INTERACTION-SPEC.md` v1.1
 
 ---
 
@@ -326,4 +326,36 @@ Setiap kriteria wajib memiliki catatan hasil pengujian menggunakan format beriku
 
 ---
 
-*End of ACCEPTANCE-CRITERIA v1.0*
+## 12. Acceptance Criteria Fitur Pelengkap & E-Tiket (v1.1)
+
+### AC-030 — Pengalih Mode Tampilan (`Mobile App` & `Desktop Web`)
+**Priority:** Must Have · **Verification:** Manual Test, Visual Inspection  
+*Given* aplikasi dibuka pada layar desktop/tablet, *When* pengguna memilih `Mobile App` atau `Desktop Web`, *Then* tata letak beralih antara bingkai smartphone `420px` dan tata letak desktop multi-kolom tanpa kehilangan state aktif.
+
+### AC-031 — Live Step-by-Step Search Progress & Countdown Extended Wait
+**Priority:** Should Have · **Verification:** Manual Test, Visual Inspection  
+*Given* pencarian sedang berjalan, *When* durasi melewati ambang `ExtendedWait`, *Then* tahapan proses terlihat jelas dan sisa waktu tunggu menuju *timeout* ditampilkan.
+
+### AC-032 — Kalender Rentang PP & Date Price Strip (±3 Hari)
+**Priority:** Should Have · **Verification:** Automated Test, Manual Test  
+*Given* pengguna memilih tanggal atau menggeser tanggal di `DatePriceStrip`, *When* mode PP aktif, *Then* `returnDate` selalu terjaga `>= departureDate` dan pencarian langsung diperbarui.
+
+### AC-033 — Searchable Airport Picker & Riwayat Pencarian Terakhir
+**Priority:** Should Have · **Verification:** Manual Test  
+*Given* pengguna membuka pemilih bandara atau menekan chip riwayat pencarian, *When* kota dipilih, *Then* asal dan tujuan terisi valid tanpa duplikasi rute yang sama.
+
+### AC-034 — Cek Kelayakan Promo Real-Time di Formulir
+**Priority:** Should Have · **Verification:** Automated Test, Manual Test  
+*Given* pengguna mengisi kode promo di formulir, *When* promo berlaku atau tidak memenuhi syarat rute/tanggal, *Then* status dan alasan spesifik tampil seketika sebelum tombol cari ditekan.
+
+### AC-035 — Bandingkan Jadwal Penerbangan (2–3 Jadwal)
+**Priority:** Should Have · **Verification:** Manual Test  
+*Given* pengguna menandai 2 atau 3 jadwal pada daftar hasil, *When* menekan tombol **Bandingkan**, *Then* modal perbandingan menampilkan perbandingan harga, durasi, bagasi, dan tombol pilih jadwal.
+
+### AC-036 — Pembayaran Prototipe, Tiket Saya & Unduh E-Tiket (PNG/PDF)
+**Priority:** Must Have · **Verification:** Automated Test, Manual Test  
+*Given* pengguna menyelesaikan jadwal dan mengisi data penumpang valid pada `CheckoutPage`, *When* menekan **Bayar Sekarang**, *Then* sistem menerbitkan `BookedTicket` dengan PNR, menyimpannya ke tab **Tiket Saya**, serta menyediakan unduhan PNG (`E-Tiket-Citilink-<PNR>.png`) dan cetak PDF.
+
+---
+
+*End of ACCEPTANCE-CRITERIA v1.1*

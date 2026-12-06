@@ -6,6 +6,27 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.0.0/).
 
 ---
 
+## [1.1.0] - 2026-12-06
+
+### Added
+- **View Mode Switcher (`Mobile App` / `Desktop Web`):** Menjadikan tampilan bingkai *smartphone* (`420px`) sebagai mode bawaan di `AppShell.tsx` sekaligus menyediakan mode `Desktop Web` dengan tata letak hasil 2 kolom.
+- **5 Fitur Pelengkap UX:**
+  1. *Live 3-Step Search Checklist* dan hitung mundur *timeout* pada `SearchingPage.tsx`.
+  2. Kalender rentang tanggal PP interaktif (`RoundTripCalendarModal.tsx`) dan bar geser tanggal ±3 hari (`DatePriceStrip.tsx`) dengan *date shifting* otomatis.
+  3. Pemilih bandara dengan pencarian cepat (`AirportPickerModal.tsx`) dan Riwayat Pencarian Terakhir (`useRecentSearches.ts`).
+  4. Pemeriksaan kelayakan kode promo secara *real-time* di `SearchFormPage.tsx` sebelum tombol cari ditekan.
+  5. Fitur bandingkan hingga 3 jadwal penerbangan berdampingan (`CompareFlightsModal.tsx`).
+- **Pembayaran Prototipe & Unduh E-Tiket:**
+  - Halaman konfirmasi penumpang & simulasi pembayaran (`CheckoutPage.tsx`).
+  - Halaman E-Tiket dengan Kode Booking PNR, QR Code deterministik, **Unduh E-Tiket (PNG)** berbasis Canvas 2D (`ticketDownload.ts`), dan **Cetak / Simpan PDF** (`@media print`).
+  - Tab **Tiket Saya** (`MyTicketsPage.tsx` & `useBookedTickets.ts`) untuk mengakses dan mengunduh ulang tiket tersimpan.
+- Menambahkan unit test baru untuk validasi penumpang, perhitungan total booking, generator PNR/e-tiket, pergeseran tanggal PP, dan generator matriks QR.
+
+### Changed
+- Memperbarui seluruh spesifikasi (`README.md`, `UX-SPEC.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `ACCEPTANCE-CRITERIA.md`, `AGENTS.md`) ke versi **`1.1`** agar sinkron 100% dengan implementasi.
+
+---
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

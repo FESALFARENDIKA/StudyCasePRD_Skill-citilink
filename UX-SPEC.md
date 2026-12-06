@@ -1,9 +1,9 @@
 # USER EXPERIENCE SPECIFICATION (UX-SPEC)
 
 **Fitur:** Peningkatan Pencarian Penerbangan Pulang-Pergi (PP) — Citilink Mobile  
-**Versi:** 1.0  
-**Referensi:** `PRD.md` v1.0, Worksheet 1–8  
-**Status:** Draft
+**Versi:** 1.1  
+**Referensi:** `README.md` (PRD) v1.1, Worksheet 1–8  
+**Status:** Updated (v1.1)
 
 ---
 
@@ -411,4 +411,18 @@ Dokumen UX ini menjadi acuan untuk menghasilkan:
 
 ---
 
-*End of UX-SPEC v1.0*
+## 12. Pembaruan Arsitektur & Spesifikasi Halaman v1.1
+
+### Mode Tampilan (View Mode Switcher)
+- **Mobile App (Default):** Merender seluruh antarmuka di dalam bingkai simulasi smartphone (`420px`) pada layar lebar, lengkap dengan status bar dan *bottom navigation bar* 4 tab (`Cari Tiket`, `Tiket Saya`, `Promo`, `Bantuan`).
+- **Desktop Web:** Merender tata letak *widescreen* (`max-w-6xl`) dengan navigasi header horizontal dan tata letak hasil 2 kolom (panel kontrol kiri + daftar jadwal kanan).
+
+### Spesifikasi Halaman Tambahan (v1.1)
+- **PAGE-06: Konfirmasi & Pembayaran Prototipe (`CheckoutPage`)**
+  - Menampilkan ringkasan jadwal terpilih, formulir data penumpang utama (`Nama`, `Email`, `Nomor HP`, `NIK/KTM/Paspor`) + tombol contoh cepat, pilihan metode pembayaran simulasi, rincian harga beserta diskon promo, dan tombol **Bayar Sekarang**.
+- **PAGE-07: E-Tiket & Unduh Tiket (`ETicketPage` & `MyTicketsPage`)**
+  - Menampilkan kartu E-Tiket Resmi (Prototipe) dengan PNR, Nomor E-Tiket, QR Code deterministik, detail penerbangan, tombol **Unduh E-Tiket (PNG)**, **Cetak / Simpan PDF**, serta daftar riwayat di tab **Tiket Saya**.
+
+---
+
+*End of UX-SPEC v1.1*

@@ -2,7 +2,7 @@
 
 **AI Coding Agent Instructions**  
 **Project:** Peningkatan Pencarian Penerbangan Pulang-Pergi (PP) — Citilink Mobile  
-**Version:** 1.0  
+**Version:** 1.1  
 **Purpose:** Instruksi kerja teknis tingkat proyek bagi AI Coding Agent dalam mengimplementasikan aplikasi/prototipe berdasarkan spesifikasi UX-driven.
 
 ---
@@ -23,10 +23,10 @@ Jangan hanya membuat tampilan visual statis. Seluruh validasi, *state machine* p
 ## 2. Mandatory Documentation
 Sebelum menulis atau mengubah kode, baca dan pahami seluruh dokumen spesifikasi berikut (pada repositori ini, isi lengkap `PRD.md` dimuat langsung di [`README.md`](./README.md)):
 1. `README.md` (*PRD.md*) — kebutuhan produk, ruang lingkup, aturan bisnis, dan persyaratan fungsional.
-2. `UX-SPEC.md` — arsitektur informasi, spesifikasi halaman (`PAGE-01` s.d. `PAGE-05`), dan *user flow*.
+2. `UX-SPEC.md` — arsitektur informasi, spesifikasi halaman (`PAGE-01` s.d. `PAGE-07`), dan *user flow*.
 3. `DESIGN-SYSTEM.md` — palet warna Citilink Mobile, tipografi, *spacing*, komponen, dan aksesibilitas.
 4. `INTERACTION-SPEC.md` — aturan validasi PP, *state machine* status pencarian, ambang waktu (*ExtendedWait* & *Timeout*), dan pemulihan kendala.
-5. `ACCEPTANCE-CRITERIA.md` — kriteria penerimaan (`AC-001` s.d. `AC-029`) dan standar pelaporan QA.
+5. `ACCEPTANCE-CRITERIA.md` — kriteria penerimaan (`AC-001` s.d. `AC-036`) dan standar pelaporan QA.
 
 Dokumen-dokumen tersebut adalah sumber kebenaran utama. Apabila ditemukan konflik antardokumen:
 - Identifikasi bagian yang bertentangan secara eksplisit.
@@ -194,9 +194,9 @@ Bandingkan hasil implementasi aktual di peramban terhadap `UX-SPEC.md`, `DESIGN-
 ---
 
 ## 11. Scope Control
-**Termasuk ruang lingkup:** Formulir Pencarian PP & validasi proaktif, Ringkasan Cek Data, Status Pencarian Dinamis (`Searching`, `ExtendedWait`, `Timeout`, `Error`, `Empty`, `Success`), Pemulihan dengan *state preservation*, Daftar Hasil PP & pengurutan dasar, Detail & Kelayakan Promo, Bantuan & Estimasi Respons CS, serta desain responsif.
+**Termasuk ruang lingkup (v1.1):** Formulir Pencarian PP & validasi proaktif, View Mode Switcher (`Mobile App` & `Desktop Web`), Ringkasan Cek Data, Status Pencarian Dinamis (`Searching`, `ExtendedWait`, `Timeout`, `Error`, `Empty`, `Success`), 5 fitur pelengkap UX (Live Step Progress, Kalender Rentang PP & Date Strip, Searchable Airport Picker & Recent Searches, Live Promo Check, Compare Flights), Pemulihan dengan *state preservation*, Pembayaran Prototipe, Tab Tiket Saya, Unduh E-Tiket PNG/PDF, Bantuan & Estimasi Respons CS, serta desain responsif.
 
-**Di luar ruang lingkup (dilarang ditambahkan otomatis):** Pembayaran/*checkout*, penerbitan *e-ticket*, *Login with Google*, registrasi akun, *check-in online*, pemilihan kursi/bagasi, dan integrasi GDS produksi.
+**Di luar ruang lingkup (dilarang ditambahkan otomatis):** *Payment gateway* uang nyata/produksi, *Login with Google*, registrasi akun, *check-in online*, pemilihan kursi pesawat, penambahan bagasi berbayar, dan integrasi GDS produksi.
 
 ---
 
@@ -231,4 +231,4 @@ Urutan prioritas implementasi:
 
 ---
 
-*End of AGENTS.md v1.0*
+*End of AGENTS.md v1.1*

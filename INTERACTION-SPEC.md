@@ -1,9 +1,9 @@
 # INTERACTION SPECIFICATION
 
 **Project:** Peningkatan Pencarian Penerbangan Pulang-Pergi (PP) — Citilink Mobile  
-**Version:** 1.0  
-**Status:** Draft  
-**References:** `PRD.md` v1.0, `UX-SPEC.md` v1.0, `DESIGN-SYSTEM.md` v1.0
+**Version:** 1.1  
+**Status:** Updated (v1.1)  
+**References:** `README.md` (PRD) v1.1, `UX-SPEC.md` v1.1, `DESIGN-SYSTEM.md` v1.1
 
 ---
 
@@ -227,4 +227,15 @@ Sebuah interaksi dinyatakan selesai apabila:
 
 ---
 
-*End of INTERACTION-SPEC v1.0*
+## 12. Interaksi Fitur Pelengkap v1.1 & Pembayaran Prototipe
+
+1. **Airport Search & Recent Searches:** Mengetik pada `AirportPickerModal` menyaring kota/kode secara instan; mengeklik chip *Pencarian Terakhir* langsung mengisi seluruh field formulir.
+2. **Round-Trip Calendar & Date Price Strip:** Pemilihan tanggal berangkat pada mode PP otomatis mengarahkan ke langkah pilih tanggal kembali; mengeklik tanggal pada `DatePriceStrip` menggeser tanggal keberangkatan dan menjaga `returnDate >= departureDate` lalu langsung memicu pencarian baru.
+3. **Real-Time Promo Check:** Evaluasi kode promo berjalan instan di formulir saat pengguna mengetik atau menerapkan kode.
+4. **Live Step-by-Step Progress:** Selama `Searching`/`ExtendedWait`, daftar tahapan diperbarui real-time dan menampilkan hitung mundur menuju batas 15 detik pada `ExtendedWait`.
+5. **Compare Flights:** Pengguna dapat menandai 2–3 jadwal pada segmen aktif untuk dibandingkan berdampingan dan memilih langsung dari modal.
+6. **Checkout & Unduh E-Tiket:** Setelah jadwal dipilih, tombol **Lanjut ke Pembayaran** membuka validasi data penumpang dan simulasi pembayaran `1,1 detik` sebelum menerbitkan E-Tiket yang dapat diunduh sebagai PNG maupun dicetak sebagai PDF.
+
+---
+
+*End of INTERACTION-SPEC v1.1*

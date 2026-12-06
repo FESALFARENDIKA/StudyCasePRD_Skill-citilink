@@ -1,9 +1,9 @@
 # DESIGN SYSTEM
 
 **Project:** Peningkatan Pencarian Penerbangan Pulang-Pergi (PP) — Citilink Mobile  
-**Version:** 1.0  
-**Status:** Draft  
-**Reference:** `PRD.md` v1.0, `UX-SPEC.md` v1.0
+**Version:** 1.1  
+**Status:** Updated (v1.1)  
+**Reference:** `README.md` (PRD) v1.1, `UX-SPEC.md` v1.1
 
 ---
 
@@ -325,4 +325,14 @@ Seluruh nilai desain disimpan sebagai token yang dapat digunakan ulang:
 
 ---
 
-*End of DESIGN-SYSTEM v1.0*
+## 12. Tambahan Komponen v1.1 (View Switcher, Kalender, Compare, E-Tiket & Print)
+
+- **View Mode Switcher & Smartphone Frame:** Bilah kontrol teratas (`#0F172A`) memuat pengalih mode `Mobile App` | `Desktop Web` dan tombol Panel Simulasi QA; bingkai smartphone menggunakan radius `36px` dan batas `8px solid #0F172A`.
+- **Airport Picker & Round-Trip Calendar Modal:** Menggunakan modal/sheet berlatar putih dengan sorotan rentang tanggal `#E6F4EC` dan tanggal terpilih `#00843D`.
+- **Date Price Strip (±3 Hari):** Bar gulir horizontal dengan kartu tanggal aktif `#00843D` dan estimasi tarif termurah.
+- **Compare Flights Modal:** Grid perbandingan hingga 3 kolom dengan sorotan tarif termurah dan badge hijau.
+- **E-Ticket Card & Print Rules (`@media print`):** Kartu beresolusi tinggi dengan QR deterministik (PNG `840px` via Canvas 2D), serta aturan `@media print` yang menyembunyikan elemen `[data-no-print="true"]` dan mencetak penuh `[data-print-ticket="true"]`.
+
+---
+
+*End of DESIGN-SYSTEM v1.1*

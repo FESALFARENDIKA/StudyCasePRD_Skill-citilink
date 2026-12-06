@@ -13,10 +13,10 @@
 | Dokumen | Peran | Tautan |
 | :--- | :--- | :--- |
 | **PRD (dokumen ini)** | Kebutuhan produk, *user problem*, persona, ruang lingkup, dan kriteria penerimaan | [`README.md`](./README.md) |
-| **UX Specification** | Arsitektur informasi, spesifikasi 5 halaman (`PAGE-01` s.d. `PAGE-05`), dan *user flow* | [`UX-SPEC.md`](./UX-SPEC.md) |
-| **Design System** | Token warna Citilink (`#00843D`), tipografi `Inter`, *spacing*, dan aksesibilitas | [`DESIGN-SYSTEM.md`](./DESIGN-SYSTEM.md) |
-| **Interaction Specification** | Aturan validasi PP, *state machine* pencarian, dan pemulihan kendala | [`INTERACTION-SPEC.md`](./INTERACTION-SPEC.md) |
-| **Acceptance Criteria** | 29 skenario penerimaan terukur (`AC-001` s.d. `AC-029`) dan format laporan QA | [`ACCEPTANCE-CRITERIA.md`](./ACCEPTANCE-CRITERIA.md) |
+| **UX Specification** | Arsitektur informasi, 7 halaman (`PAGE-01` s.d. `PAGE-07`), *Mobile App Frame* & *Desktop Web* | [`UX-SPEC.md`](./UX-SPEC.md) |
+| **Design System** | Token warna Citilink (`#00843D`), komponen kalender, compare, e-tiket, dan `@media print` | [`DESIGN-SYSTEM.md`](./DESIGN-SYSTEM.md) |
+| **Interaction Specification** | Aturan validasi PP, *state machine* pencarian, 5 fitur pelengkap, & checkout/unduh e-tiket | [`INTERACTION-SPEC.md`](./INTERACTION-SPEC.md) |
+| **Acceptance Criteria** | 36 skenario penerimaan terukur (`AC-001` s.d. `AC-036`) dan format laporan QA | [`ACCEPTANCE-CRITERIA.md`](./ACCEPTANCE-CRITERIA.md) |
 | **Agent Instructions** | Instruksi teknis 5 fase untuk AI Coding Agent | [`AGENTS.md`](./AGENTS.md) |
 | **Changelog** | Catatan riwayat perubahan versi dokumen dan implementasi | [`CHANGELOG.md`](./CHANGELOG.md) |
 
@@ -56,9 +56,9 @@ Repositori ini dikonfigurasi agar siap di-deploy ke **GitHub Pages** maupun **Ve
 
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
 
-**Fitur:** Peningkatan Pencarian Penerbangan Pulang-Pergi (PP) — Citilink Mobile  
-**Versi:** 1.0  
-**Status:** Draft  
+**Fitur:** Peningkatan Pencarian Penerbangan Pulang-Pergi (PP), Pemesanan & E-Tiket Prototipe — Citilink Mobile  
+**Versi:** 1.1  
+**Status:** Updated (v1.1)  
 **Jenis Produk:** Fitur aplikasi mobile layanan penerbangan (Citilink Mobile Application)  
 **Sumber Riset:** Worksheet 1–8 Mata Kuliah Rekayasa Interaksi (Fesal Farendika, NIM 202310370311337)
 
@@ -219,6 +219,23 @@ Ketentuan:
 - Menampilkan panduan pemecahan masalah singkat sebelum pengguna memulai percakapan dengan CS.
 - Menampilkan informasi estimasi waktu respons CS agar pengguna memiliki ekspektasi yang jelas saat menunggu jawaban.
 
+### FR-07: Pengalih Tampilan (*Mobile App Frame* vs *Desktop Web*) & Fitur Pelengkap UX (v1.1)
+Sistem harus menyediakan pengalaman utuh yang membedakan implementasi berbasis PRD + UX Skill melalui pengalih mode tampilan dan 5 fitur pelengkap yang memperkuat solusi riset U1–U5:
+
+1. **View Mode Switcher (`Mobile App` / `Desktop Web`):** Secara default menampilkan bingkai *smartphone* Citilink Mobile (`420px`) agar karakter aplikasi mobile tetap terjaga di layar lebar, serta menyediakan opsi beralih ke tata letak *Desktop Web* multi-kolom.
+2. **Live Step-by-Step Search Progress:** Menampilkan tahapan pencarian (*validasi rute/tanggal → ketersediaan jadwal → evaluasi promo*) serta hitung mundur saat memasuki status *Extended Wait*.
+3. **Kalender Rentang PP Visual & Date Price Strip (±3 Hari):** Memudahkan pemilihan tanggal pergi–pulang di formulir dan pergeseran tanggal 1-klik di halaman hasil maupun *Empty State*.
+4. **Searchable Airport Picker & Riwayat Pencarian Terakhir:** Mempercepat pengisian kota/bandara dan pengulangan rute favorit.
+5. **Cek Kelayakan Promo Real-Time & Bandingkan Jadwal:** Memvalidasi syarat promo langsung di formulir sebelum mencari dan membandingkan hingga 3 jadwal berdampingan di halaman hasil.
+
+### FR-08: Pembayaran Prototipe, Penerbitan & Unduh E-Tiket (v1.1)
+Sistem harus memungkinkan pengguna melanjutkan jadwal yang dipilih ke tahap pemesanan, pembayaran simulasi (prototipe), penyimpanan riwayat di menu **Tiket Saya**, serta mengunduh E-Tiket secara lokal.
+
+Ketentuan:
+- Menyediakan formulir data penumpang utama (`Nama Lengkap`, `Email`, `Nomor HP`, `NIK/KTM/Paspor`) beserta validasi inline dan tombol isi contoh cepat.
+- Menyediakan pilihan metode pembayaran prototipe (QRIS, Virtual Account, E-Wallet) dan rincian biaya yang memperhitungkan potongan promo.
+- Menerbitkan **E-Tiket Resmi (Prototipe)** dengan Kode Booking PNR, Nomor E-Tiket, QR Code deterministik, dan tombol **Unduh E-Tiket (PNG)** serta **Cetak / Simpan PDF**.
+
 ---
 
 ## 6. Non-Functional Requirements
@@ -293,20 +310,22 @@ Sebagai pengguna Citilink Mobile, saya ingin mengakses bantuan *Customer Service
 
 ### In Scope
 - Formulir pencarian penerbangan Sekali Jalan dan Pulang-Pergi (PP) dengan validasi proaktif kelengkapan data (termasuk tanggal kembali PP).
+- Pengalih mode tampilan **Mobile App Frame** (default) dan **Desktop Web** (*View Mode Switcher*).
+- Fitur pelengkap UX v1.1: *Live Step-by-Step Search Progress*, Kalender Rentang PP & *Date Price Strip* ±3 hari, *Searchable Airport Picker* & Riwayat Pencarian Terakhir, Cek Kelayakan Promo *Real-Time*, dan Bandingkan Jadwal (maks. 3 penerbangan).
 - Ringkasan verifikasi rute dan tanggal sebelum pencarian dijalankan.
 - Indikator status pencarian dinamis (*Sedang Mencari*, *Waktu Tunggu Lebih Lama*, *Berhasil*, *Tidak Ditemukan*, *Terjadi Kendala/Timeout*).
 - Pesan kendala berbahasa sederhana beserta tombol tindakan pemulihan (**Coba Lagi**, **Ubah Pencarian**, **Hubungi Bantuan**) dengan mempertahankan input pengguna.
 - Tampilan hasil pencarian penerbangan PP yang ringkas beserta pengurutan dasar.
 - Halaman/panel detail informasi promo yang menampilkan syarat, ketentuan, periode berlaku, dan status kelayakan promo.
 - Panel akses bantuan *Customer Service* beserta panduan mandiri singkat dan informasi estimasi waktu respons.
+- Alur pemesanan, **pembayaran simulasi (prototipe)**, tab **Tiket Saya**, serta **unduh E-Tiket (PNG)** dan **cetak/simpan PDF** (ditambahkan pada v1.1).
 - Tampilan responsif (*mobile-first*, mendukung tablet dan desktop).
 
 ### Out of Scope
-- Proses pembayaran (*checkout* / *payment gateway*) dan penerbitan *e-ticket* / *boarding pass*.
+- Integrasi *payment gateway* uang nyata/produksi dan koneksi sistem reservasi maskapai (GDS/NDC) *real-time*.
 - Perbaikan autentikasi *Login with Google* dan formulir pendaftaran akun baru (teridentifikasi pada Worksheet 1 sebagai masalah terpisah di luar *Design Challenge* terpilih).
-- Integrasi langsung ke sistem reservasi maskapai (GDS/NDC) secara *real-time* produksi (untuk tahap prototipe/eksperimen menggunakan simulasi data penerbangan dan skenario kondisi jaringan/kendala).
-- Fitur *check-in online*, pemilihan kursi, penambahan bagasi, dan manajemen *loyalty point*.
-- Sistem *live chat backend* operasional penuh untuk agen *Customer Service* (hanya antarmuka akses bantuan, panduan mandiri, dan indikator estimasi waktu respons).
+- Fitur *check-in online*, pemilihan kursi pesawat, penambahan bagasi berbayar, dan manajemen *loyalty point*.
+- Sistem *live chat backend* operasional penuh untuk agen *Customer Service* (hanya antarmuka akses bantuan, panduan mandiri, simulasi percakapan, dan indikator estimasi waktu respons).
 
 ---
 
