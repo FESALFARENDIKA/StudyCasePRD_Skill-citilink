@@ -18,6 +18,7 @@
 | **Interaction Specification** | Aturan validasi PP, *state machine* pencarian, 5 fitur pelengkap, & checkout/unduh e-tiket | [`INTERACTION-SPEC.md`](./INTERACTION-SPEC.md) |
 | **Acceptance Criteria** | 36 skenario penerimaan terukur (`AC-001` s.d. `AC-036`) dan format laporan QA | [`ACCEPTANCE-CRITERIA.md`](./ACCEPTANCE-CRITERIA.md) |
 | **Agent Instructions** | Instruksi teknis 5 fase untuk AI Coding Agent | [`AGENTS.md`](./AGENTS.md) |
+| **Perbandingan PRD vs PRD+UX Skill** | Analisis perbandingan lengkap Eksperimen A (*PRD Only*) vs Eksperimen B (*PRD + UX Skill*) | [`PERBANDINGAN.md`](./PERBANDINGAN.md) |
 | **Changelog** | Catatan riwayat perubahan versi dokumen dan implementasi | [`CHANGELOG.md`](./CHANGELOG.md) |
 
 ---
@@ -45,7 +46,9 @@ Aplikasi memakai data penerbangan dan promo *mock* yang dilengkapi **Panel Simul
 
 ## Deployment Web (`apps/web`)
 
-- **Live Web App (GitHub Pages):** https://fesalfarendika.github.io/StudyCasePRD_Skill-citilink/
+- **Live Web App Eksperimen B (PRD + UX Skill):** https://fesalfarendika.github.io/StudyCasePRD_Skill-citilink/
+- **Live Web App Eksperimen A (PRD Only):** https://fesalfarendika.github.io/StudyCasePRD-citilink/
+- **Dokumen Perbandingan Lengkap (4.10):** [`PERBANDINGAN.md`](./PERBANDINGAN.md)
 
 Repositori ini dikonfigurasi agar siap di-deploy ke **GitHub Pages** maupun **Vercel**:
 - **GitHub Pages (Otomatis):** Menggunakan workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) yang menjalankan `npm ci`, `npm test`, `npm run build`, dan menerbitkan folder `dist/` setiap kali terjadi `push` ke branch `main`.

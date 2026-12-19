@@ -6,6 +6,14 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.0.0/).
 
 ---
 
+## [1.2.0] - 2026-12-19
+
+### Added
+- Menambahkan skrip pelacakan **Microsoft Clarity** (`zuzf9gl1b5`) pada `index.html` untuk merekam alur interaksi, durasi tugas, *dead click*, dan metrik kinerja selama *Usability Testing* (Worksheet 13).
+- Menambahkan dokumen perbandingan lengkap Eksperimen A (*PRD Only*) dan Eksperimen B (*PRD + UX Skill*) pada [`PERBANDINGAN.md`](./PERBANDINGAN.md) serta menautkannya pada `README.md`.
+
+---
+
 ## [1.1.0] - 2026-12-06
 
 ### Added
